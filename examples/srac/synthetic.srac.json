@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "0.2-draft",
+  "assertionId": "synthetic-monitor-001",
+  "subject": {
+    "name": "synthetic-monitor",
+    "purl": "pkg:generic/synthetic-monitor@1.0.0",
+    "version": "1.0.0"
+  },
+  "safetyRelevance": {
+    "status": "safety-related",
+    "classification": "ASIL-B"
+  },
+  "rationale": "Synthetic demonstration only; no safety claim about a real component or product.",
+  "evidence": [
+    {
+      "id": "synthetic-test",
+      "type": "verification-report",
+      "uri": "https://example.com/synthetic/test"
+    }
+  ],
+  "assertion": {
+    "status": "draft",
+    "author": {
+      "name": "Synthetic Author"
+    },
+    "created": "2026-01-01T00:00:00Z"
+  }
+}

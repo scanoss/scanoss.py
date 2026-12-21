@@ -76,6 +76,7 @@ from .inspection.policy_check.dependency_track.project_violation import (
 )
 from .inspection.policy_check.scanoss.copyleft import Copyleft
 from .inspection.policy_check.scanoss.undeclared_component import UndeclaredComponent
+from .inspection.srac import inspect_srac
 from .inspection.summary.component_summary import ComponentSummary
 from .inspection.summary.license_summary import LicenseSummary
 from .inspection.summary.match_summary import MatchSummary
@@ -670,6 +671,17 @@ def setup_args() -> None:  # noqa: PLR0912, PLR0915
     # -------------------------------------------------------------------------
     # RAW RESULTS INSPECTION - Analyse raw scan output
     # -------------------------------------------------------------------------
+
+    p_inspect_srac = p_inspect_sub.add_parser(
+        'srac', help='Correlate an experimental SRAC sidecar with an SPDX or CycloneDX SBOM'
+    )
+    p_inspect_srac.add_argument('--sbom', required=True, help='Input SBOM JSON')
+    p_inspect_srac.add_argument('--assertions', required=True, help='One draft SRAC assertion JSON')
+    p_inspect_srac.add_argument(
+        '--assertion-sha256', required=True, help='Expected SHA-256 from a trusted assertion publisher'
+    )
+    p_inspect_srac.add_argument('--output', '-o', help='Write the deterministic JSON report')
+    p_inspect_srac.set_defaults(func=inspect_srac)
 
     # Raw results parser - handles inspection of unprocessed scan results
     p_inspect_raw = p_inspect_sub.add_parser(
